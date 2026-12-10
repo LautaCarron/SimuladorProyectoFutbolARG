@@ -24,10 +24,12 @@ def movimientos_html(mv):
     """Cambios de categoría ordenados por liga (de Primera para abajo): quién sube y quién baja de cada una."""
     g = mv.get
     ligas = ([
-        ("Primera División", "Primera División", [], [("la B Nacional", [(n, "") for n in g("bajan_p", [])])]),
+        ("Primera División", "Primera División", [],
+         [("la B Nacional", [(n, "promoción" if n in (g("promo_bajan") or []) else "") for n in g("bajan_p", [])])]),
         ("Primera Nacional", "Primera Nacional",
          [("Primera", [(n, "directo") for n in g("directos", [])]
-           + ([(g("reducido"), "reducido")] if g("reducido") else []))],
+           + ([(g("reducido"), "reducido")] if g("reducido") else [])
+           + [(n, "promoción") for n in g("promo_suben", [])])],
          [("el Federal A", [(n, "") for n in g("bajan_b_fed", [])]),
           ("la Primera B", [(n, "") for n in g("bajan_b_pb", [])])]),
         ("Federal A", "Federal A",

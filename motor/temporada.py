@@ -404,6 +404,9 @@ def _aplicar_movimientos(S, cierre):
     S["movimientos"] = {
         "directos": directos, "reducido": reducido if reducido in suben else None,
         "bajan_p": bajan_p, 
+        # promoción Primera - B Nacional: el de la B que la gana sube y el de Primera que la pierde baja
+        "promo_suben": [pr["b_nombre"] for pr in promos_b if pr["gana_b"]],
+        "promo_bajan": [pr["p_nombre"] for pr in promos_b if pr["gana_b"]],
         "bajan_b_fed": bajan_b_fed, 
         "bajan_b_extra": bajan_b_extra,
         "bajan_b_pb": bajan_b_pb,
